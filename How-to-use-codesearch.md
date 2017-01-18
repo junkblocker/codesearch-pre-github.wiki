@@ -2,7 +2,7 @@
 
 Copied from https://swtch.com/~rsc/regexp/regexp4.html
 
-## index
+## Index
 
 The first step is to run cindex with a list of directories or files to include in the index:
 
