@@ -25,12 +25,12 @@ The index file contains a list of paths (for reindexing, as described above), a 
 
 Once the index has been written, run csearch to search:
 
-    csearch [-c] [-f fileregexp] [-h] [-i] [-l] [-n] regexp
+    csearch [options] [path...]
 
 The regexp syntax is RE2's, which is to say [basically Perl's, but without backreferences](http://code.google.com/p/re2/wiki/Syntax). 
 
 ```
-cindex -h
+% cindex -h
 usage: cindex [options] [path...]
 
 Options:
