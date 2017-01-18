@@ -25,63 +25,10 @@ The index file contains a list of paths (for reindexing, as described above), a 
 
 Once the index has been written, run csearch to search:
 
-    csearch [options] [path...]
+    csearch REGEXP
 
-The regexp syntax is RE2's, which is to say [basically Perl's, but without backreferences](http://code.google.com/p/re2/wiki/Syntax). 
+The regexp syntax is RE2's, which is to say [basically Perl's, but without backreferences](http://code.google.com/p/re2/wiki/Syntax).  Most common options match ``grep`` options.
 
-```
-% cindex -h
-usage: cindex [options] [path...]
+## Getting help
 
-Options:
-
-  -verbose     print extra information
-  -list        list indexed paths and exit
-  -reset       discard existing index
-  -indexpath FILE
-               use specified FILE as the index path. Overrides $CSEARCHINDEX.
-  -cpuprofile FILE
-               write CPU profile to FILE
-  -logskip     print why a file was skipped from indexing
-  -no-follow-symlinks
-               do not follow symlinked files and directories
-  -maxFileLen BYTES
-               skip indexing a file if longer than this size in bytes (Default: 1073741824)
-  -maxlinelen BYTES
-               skip indexing a file if it has a line longer than this size in bytes (Default: 2000)
-  -maxtrigrams COUNT
-               skip indexing a file if it has more than this number of trigrams (Default: 30000)
-  -maxinvalidutf8ratio RATIO
-               skip indexing a file if it has more than this ratio of invalid UTF-8 sequences (Default: 0.1)
-  -exclude FILE
-               path to file containing a list of file patterns to exclude from indexing
-  -filelist FILE
-               path to file containing a list of file paths to index
-
-cindex prepares the trigram index for use by csearch.  The index is the
-file named by $CSEARCHINDEX, or else $HOME/.csearchindex.
-
-The simplest invocation is
-
-        cindex path...
-
-which adds the file or directory tree named by each path to the index.
-For example:
-
-        cindex $HOME/src /usr/include
-
-or, equivalently:
-
-        cindex $HOME/src
-        cindex /usr/include
-
-If cindex is invoked with no paths, it reindexes the paths that have
-already been added, in case the files have changed.  Thus, 'cindex' by
-itself is a useful command to run in a nightly cron job.
-
-By default cindex adds the named paths to the index but preserves
-information about other paths that might already be indexed
-(the ones printed by cindex -list).  The -reset flag causes cindex to
-delete the existing index before indexing the new paths.
-With no path arguments, cindex -reset removes the index.
-```
+See ``csearch -h`` and ``cindex -h`` for details on all the options available.
