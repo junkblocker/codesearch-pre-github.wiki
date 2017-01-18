@@ -30,40 +30,58 @@ Once the index has been written, run csearch to search:
 The regexp syntax is RE2's, which is to say [basically Perl's, but without backreferences](http://code.google.com/p/re2/wiki/Syntax). 
 
 ```
-csearch -h
-usage: csearch [options] regexp
+cindex -h
+usage: cindex [options] [path...]
 
 Options:
 
-  -c           print only a count of selected lines to stdout
-               (Not meaningful with -l or -M modes)
-  -f PATHREGEXP
-               search only files with names matching this regexp
-  -h           print this help text and exit
-  -i           case-insensitive search
-  -l           print only the names of the files containing matches
-               (Not meaningful with -c or -M modes)
-  -0           print -l matches separated by NUL ('\0') character
-  -m MAXCOUNT  limit search output results to MAXCOUNT (0: no limit)
-  -M MAXCOUNT  limit search output results to MAXCOUNT per file (0: no limit)
-               (Not allowed with -c or -l modes)
-  -n           print each output line preceded by its relative line number in
-               the file, starting at 1
+  -verbose     print extra information
+  -list        list indexed paths and exit
+  -reset       discard existing index
   -indexpath FILE
                use specified FILE as the index path. Overrides $CSEARCHINDEX.
-  -verbose     print extra information
-  -brute       brute force - search all files in index
   -cpuprofile FILE
                write CPU profile to FILE
+  -logskip     print why a file was skipped from indexing
+  -no-follow-symlinks
+               do not follow symlinked files and directories
+  -maxFileLen BYTES
+               skip indexing a file if longer than this size in bytes (Default: 1073741824)
+  -maxlinelen BYTES
+               skip indexing a file if it has a line longer than this size in bytes (Default: 2000)
+  -maxtrigrams COUNT
+               skip indexing a file if it has more than this number of trigrams (Default: 30000)
+  -maxinvalidutf8ratio RATIO
+               skip indexing a file if it has more than this ratio of invalid UTF-8 sequences (Default: 0.1)
+  -exclude FILE
+               path to file containing a list of file patterns to exclude from indexing
+  -filelist FILE
+               path to file containing a list of file paths to index
 
-As per Go's flag parsing convention, the flags cannot be combined: the option
-pair -i -n cannot be abbreviated to -in.
+cindex prepares the trigram index for use by csearch.  The index is the
+file named by $CSEARCHINDEX, or else $HOME/.csearchindex.
 
-csearch behaves like grep over all indexed files, searching for regexp,
-an RE2 (nearly PCRE) regular expression.
-
-Csearch relies on the existence of an up-to-date index created ahead of time.
-To build or rebuild the index that csearch uses, run:
+The simplest invocation is
 
         cindex path...
+
+which adds the file or directory tree named by each path to the index.
+For example:
+
+        cindex $HOME/src /usr/include
+
+or, equivalently:
+
+        cindex $HOME/src
+        cindex /usr/include
+
+If cindex is invoked with no paths, it reindexes the paths that have
+already been added, in case the files have changed.  Thus, 'cindex' by
+itself is a useful command to run in a nightly cron job.
+
+By default cindex adds the named paths to the index but preserves
+information about other paths that might already be indexed
+(the ones printed by cindex -list).  The -reset flag causes cindex to
+delete the existing index before indexing the new paths.
+With no path arguments, cindex -reset removes the index.
 ```
